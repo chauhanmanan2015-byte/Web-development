@@ -119,6 +119,56 @@
             border-top: 1px solid var(--line);
             color: var(--muted);
         }
+
+        .timeline li {
+            padding: 0 0 24px 24px;
+            border-left: 4px solid var(--brand);
+        }
+
+        .timeline li:nth-child(2) {
+            border-color: #1f95f2;
+        }
+
+        .timeline li:nth-child(3) {
+            border-color: #4aaf50;
+        }
+
+        .timeline li:nth-child(4) {
+            border-color: #febf05;
+        }
+
+        .timeline p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+
+        .filter-hot .project:not(.hot),
+        .filter-cold .project:not(.cold),
+        .filter-snacks .project:not(.snacks) {
+            display: none;
+        }
+
+        body.dark {
+            --bg: #1f1612;
+            --tint: #1f1612;
+            --text: #ffffff;
+            --muted: #d4c8be;
+            --line: #5a4a3f;
+            --brand: #d9a77a;
+        }
+
+        body.dark .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        body.dark .btn-primary {
+            color: #1f1612;
+        }
+
+        body.dark #filters button.active {
+            color: #1f1612;
+        }
     </style>
 
 </head>
@@ -161,8 +211,36 @@
             <h5>Snacks from the oven</h5>
             <p>Leo added croissants and muffins that smell great at breakfast time.</p>
         </li>
+        <div id="filters" class="mb-4">
+            <button class="active" onclick="filterMenu('all', this)">All</button>
+            <button onclick="filterMenu('hot', this)">Hot</button>
+            <button onclick="filterMenu('cold', this)">Cold</button>
+            <button onclick="filterMenu('snacks', this)">Snacks</button>
+        </div>
+        <div id="filters" class="mb-4">
+            <button class="active" onclick="filterMenu('all', this)">All</button>
+            <button onclick="filterMenu('hot', this)">Hot</button>
+            <button onclick="filterMenu('cold', this)">Cold</button>
+            <button onclick="filterMenu('snacks', this)">Snacks</button>
+        </div>
 
 
+
+        <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTitle"></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <img id="modalImg" class="img-fluid mb-3" alt="">
+                        <p id="modalDesc" class="mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
         <main>
             <!-- hero with a picture of you. the greeting line is set by script.js -->
             <header id="home">
@@ -188,7 +266,7 @@
 
         </main>
 
-
+        <body data-spy="scroll" data-target="#nav" data-offset="90"></body>
         <footer class="py-4 text-center">&copy; <span id="year"></span> Cody. Built with HTML, CSS, Bootstrap and
             JavaScript.</footer>
 
@@ -196,6 +274,24 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="script.js">// footer year
             document.getElementById('year').textContent = new Date().getFullYear();
+            function filterMenu(category, button) {
+                document.getElementById('grid').className = 'row filter-' + category;
+                document.querySelector('#filters .active').classList.remove('active');
+                button.classList.add('active');
+            }
+
+            function applyTheme(dark) {
+                document.body.classList.toggle('dark', dark);
+                themeBtn.textContent = dark ? 'Day' : 'Night';
+            }
+
+            applyTheme(localStorage.getItem('theme') === 'dark');
+
+            themeBtn.addEventListener('click', function () {
+                const dark = !document.body.classList.contains('dark');
+                applyTheme(dark);
+                localStorage.setItem('theme', dark ? 'dark' : 'light');
+            });
         </script>
 </body>
 
